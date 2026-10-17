@@ -1,14 +1,15 @@
 // All editable content lives here. Components never need touching to add your info.
 
+const profilePhoto = new URL('./Images/Hero Image.png', import.meta.url).href
+
 export const profile = {
   name: 'Favour Echem',
   first: 'Favour',
   last: 'Echem',
-  tagline: "I'm a frontend developer building fast, accessible interfaces with React and TypeScript.",
   status: 'Open to work',
   role: 'Frontend developer',
   email: 'you@example.com',
-  photo: '', // e.g. '/me.jpg' (put the file in /public)
+  photo: profilePhoto,
   bio: 'Write your bio here. Keep it to three or four sentences, in your own voice.',
   github: 'https://github.com/',
   linkedin: 'https://linkedin.com/',
@@ -25,7 +26,7 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  { title: 'Project title', year: '2026', description: 'One or two sentences on the problem you solved and the result.', tags: ['React', 'TypeScript'], live: '#', code: '#' },
+  { title: 'Question Master', year: '2026', description: 'Question Master solves the fragmented process of creating quizzes, administering timed assessments, manually marking essay answers, and sharing results. It brings these tasks into one role-based platform, giving administrators tools to manage assessments and students a straightforward way to take quizzes and review released results.', tags: ['React', 'JavaScript'], live: 'https://question-master01.vercel.app/', code: '#' },
   { title: 'Project title', year: '2026', description: 'One or two sentences on the problem you solved and the result.', tags: ['HTML5', 'CSS3', 'JavaScript'], live: '#', code: '#' },
   { title: 'Project title', year: '2025', description: 'One or two sentences on the problem you solved and the result.', tags: ['React', 'REST APIs'], live: '#', code: '#' },
 ]

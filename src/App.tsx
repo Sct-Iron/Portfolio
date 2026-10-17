@@ -7,12 +7,14 @@ export default function App() {
   return (
     <>
       <Nav />
-      <Hero />
-      <Work />
-      <About />
-      <Stack />
-      <Contact />
-      <Footer />
+      <main className="site-main" id="main-content" tabIndex={-1}>
+        <Hero />
+        <Work />
+        <About />
+        <Stack />
+        <Contact />
+        <Footer />
+      </main>
     </>
   )
 }
