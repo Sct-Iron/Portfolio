@@ -267,7 +267,7 @@ section.s {
   position: relative;
   z-index: 1;
   padding-inline: calc(var(--pad) * 0.7);
-  font: 400 clamp(2.5rem, 10vw, 9rem)/1.02 var(--serif);
+  font: 400 clamp(2.25rem, 8vw, 7rem)/1.02 var(--serif);
   letter-spacing: -0.06em;
   min-height: 2.2em;
 }
@@ -494,10 +494,20 @@ h2 {
   border-radius: 18px;
   border: 1px solid var(--line-strong);
   background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(240, 167, 93, 0.14));
-  background-size: cover;
   color: var(--muted);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+
+.media.has-image {
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .proj.open .media {
@@ -585,7 +595,8 @@ h2 {
   border: 1px solid rgba(23, 23, 26, 0.2);
   border-radius: 18px;
   background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(240, 167, 93, 0.25));
-  background-size: cover;
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   display: grid;
   place-items: center;

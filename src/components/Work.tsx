@@ -101,11 +101,12 @@ function ProjectRow({ project, id, isOpen, onToggle, onHover }: ProjectRowProps)
         <div className="more" id={id}>
           <div inert={!isOpen}>
             <div className="pgrid">
-              <div
-                className="media mono"
-                style={project.img ? { backgroundImage: `url("${project.img}")` } : undefined}
-              >
-                {!project.img && 'Screenshot'}
+              <div className={`media mono${project.img ? ' has-image' : ''}`}>
+                {project.img ? (
+                  <img src={project.img} alt={`${project.title} screenshot`} />
+                ) : (
+                  'Screenshot'
+                )}
               </div>
 
               <div className="info">
