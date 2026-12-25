@@ -91,8 +91,88 @@ footer {
 }
 
 .site-main {
+  position: relative;
+  z-index: 1;
   min-width: 0;
   overflow-x: clip;
+}
+
+.bubble-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  --bubble-size: 5rem;
+  --bubble-duration: 24s;
+  --bubble-delay: 0s;
+  --bubble-drift: 3rem;
+  --bubble-blur: 2.5px;
+  position: absolute;
+  bottom: calc(var(--bubble-size) * -1.5);
+  left: 10%;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 1px solid rgba(216, 93, 61, 0.16);
+  border-radius: 50%;
+  background: rgba(240, 167, 93, 0.1);
+  box-shadow:
+    inset 0 0 1.25rem rgba(255, 255, 255, 0.45),
+    0 0.8rem 2.5rem rgba(216, 93, 61, 0.04);
+  filter: blur(var(--bubble-blur));
+  opacity: 0;
+  animation: bubble-float var(--bubble-duration) linear var(--bubble-delay) infinite;
+  will-change: transform, opacity;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 24%;
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(1px);
+}
+
+.bubble-1 { --bubble-size: 4.5rem; --bubble-duration: 28s; --bubble-delay: -4s; --bubble-drift: 5rem; left: 4%; }
+.bubble-2 { --bubble-size: 8rem; --bubble-duration: 34s; --bubble-delay: -19s; --bubble-drift: -8rem; --bubble-blur: 3.5px; left: 12%; }
+.bubble-3 { --bubble-size: 2.75rem; --bubble-duration: 21s; --bubble-delay: -10s; --bubble-drift: 7rem; left: 21%; }
+.bubble-4 { --bubble-size: 6.5rem; --bubble-duration: 31s; --bubble-delay: -24s; --bubble-drift: 4rem; left: 31%; }
+.bubble-5 { --bubble-size: 3.5rem; --bubble-duration: 25s; --bubble-delay: -7s; --bubble-drift: -6rem; left: 42%; }
+.bubble-6 { --bubble-size: 10rem; --bubble-duration: 38s; --bubble-delay: -28s; --bubble-drift: 9rem; --bubble-blur: 4px; left: 49%; }
+.bubble-7 { --bubble-size: 3rem; --bubble-duration: 22s; --bubble-delay: -14s; --bubble-drift: -4rem; left: 58%; }
+.bubble-8 { --bubble-size: 7.25rem; --bubble-duration: 33s; --bubble-delay: -22s; --bubble-drift: 7rem; left: 67%; }
+.bubble-9 { --bubble-size: 2.5rem; --bubble-duration: 20s; --bubble-delay: -3s; --bubble-drift: 5rem; left: 74%; }
+.bubble-10 { --bubble-size: 5.25rem; --bubble-duration: 29s; --bubble-delay: -17s; --bubble-drift: -8rem; left: 82%; }
+.bubble-11 { --bubble-size: 3.75rem; --bubble-duration: 26s; --bubble-delay: -12s; --bubble-drift: 6rem; left: 91%; }
+.bubble-12 { --bubble-size: 9rem; --bubble-duration: 36s; --bubble-delay: -31s; --bubble-drift: -11rem; --bubble-blur: 3.5px; left: 96%; }
+.bubble-13 { --bubble-size: 2.25rem; --bubble-duration: 19s; --bubble-delay: -8s; --bubble-drift: 4rem; left: 26%; }
+.bubble-14 { --bubble-size: 4.25rem; --bubble-duration: 27s; --bubble-delay: -20s; --bubble-drift: -5rem; left: 63%; }
+
+@keyframes bubble-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(var(--bubble-drift), -55vh, 0) scale(1);
+  }
+  92% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift), -115vh, 0) scale(1.12);
+    opacity: 0;
+  }
 }
 
 .hero,
@@ -522,6 +602,7 @@ h2 {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.45s ease 0.25s, transform 0.5s ease 0.25s;
+  text-align: justify;
 }
 
 .proj.open .info {
@@ -616,6 +697,7 @@ h2 {
   max-width: 38rem;
   font: 400 1.38rem/1.5 var(--serif);
   color: var(--ink-soft);
+  text-align: justify;
 }
 
 .stack {
@@ -671,7 +753,7 @@ h2 {
   display: block;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line-strong);
-  font: 400 clamp(2.2rem, 6vw, 6.5rem)/1 var(--serif);
+  font: 400 clamp(1.5rem, 4vw, 3.5rem)/1 var(--serif);
   letter-spacing: -0.05em;
   word-break: break-word;
 }
@@ -825,8 +907,9 @@ footer {
 
 @media (max-width: 760px) {
   .hero {
+    min-height: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto;
   }
 
   .name {
@@ -843,6 +926,7 @@ footer {
     grid-column: 1;
     flex-direction: column-reverse;
     align-items: flex-start;
+    padding-top: 1rem;
   }
 
   .photo {
@@ -880,6 +964,10 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .bubble {
+    animation: none;
   }
 
   .typed-phrase::after,

@@ -1,15 +1,9 @@
 import { profile } from '../data'
-import { useClock } from '../hooks'
 import HeroTitle from './HeroTitle'
 
 export default function Hero() {
-  const time = useClock()
   return (
     <header className="hero" id="top">
-      <div className="hero-top mono">
-        <div className="clock"><i />Nigeria, WAT<b>{time}</b></div>
-      </div>
-
       <HeroTitle />
 
       <div className="hero-mid">

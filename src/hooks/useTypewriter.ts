@@ -14,7 +14,7 @@ type TypewriterState = {
   phase: TypewriterPhase
 }
 
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+const reducedMotionQuery = '(prefers-reduced-motion : reduce)'
 
 export function useTypewriter(
   phrases: readonly string[],

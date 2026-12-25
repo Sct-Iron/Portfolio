@@ -146,7 +146,6 @@ export default function Work() {
     <section className="s" id="work">
       <div className="head">
         <h2>Selected work</h2>
-        <p className="ph">Click a project to open it. Edit projects in src/data.ts.</p>
       </div>
 
       <div className="rows">
